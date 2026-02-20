@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Все статьи{% endblock %}
+
+{% block header %}Список всех статей{% endblock %}
+
+{% block content %}
+    {% if posts %}
+        <ul class="post-list">
+            {% for post in posts %}
+                <li>
+                    <a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a>
+                    <div class="post-meta">ID статьи: {{ post.id }}</div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Пока нет ни одной статьи. <a href="{{ url_for('add_post') }}">Добавить первую статью</a></p>
+    {% endif %}
+    
+    <a href="{{ url_for('add_post') }}" class="btn">Добавить новую статью</a>
+{% endblock %}

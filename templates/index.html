@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block header %}Ассаламу 1алейкум хьар сайт ю{% endblock %}
+
+{% block content %}
+    <p>Это простой сайт, созданный с использованием Flask и Jinja2.</p>
+    <p>Здесь вы можете:</p>
+    <ul>
+        <li>Просматривать список всех статей</li>
+        <li>Читать отдельные статьи</li>
+        <li>Добавлять новые статьи</li>
+    </ul>
+    
+    <a href="{{ url_for('posts_list') }}" class="btn">Перейти к списку статей</a>
+{% endblock %}
